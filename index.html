@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Jardim Sonoro</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>Jardim Sonoro</h1>
+    <button id="startAudio" class="primary">Ativar Áudio</button>
+    <div class="legend">Clique no gramado para plantar; Ctrl/Cmd+Clique recolore; Shift+Clique remove; clique simples silencia/ativa.</div>
+  </header>
+
+  <main>
+    <div id="garden" tabindex="0" aria-label="Jardim interativo"></div>
+    <aside class="panel">
+      <div class="controls">
+        <label>Andamento
+          <input id="tempo" type="range" min="40" max="160" value="96" />
+          <span id="tempoVal">96 BPM</span>
+        </label>
+        <label>Volume master
+          <input id="master" type="range" min="0" max="1" step="0.01" value="0.7" />
+        </label>
+        <label>Densidade rítmica
+          <input id="density" type="range" min="1" max="8" value="4" />
+          <span id="densityVal">4</span>
+        </label>
+        <button id="clear" class="danger">Limpar Jardim</button>
+      </div>
+      <div class="palette">
+        <span>Paleta (cor = instrumento):</span>
+        <div id="paletteList"></div>
+      </div>
+    </aside>
+  </main>
+
+  <footer>
+    Amostras públicas Tone.Sampler (URLs oficiais).
+  </footer>
+
+  <script src="https://unpkg.com/tone@14.8.49/build/Tone.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
+// ...existing code...
